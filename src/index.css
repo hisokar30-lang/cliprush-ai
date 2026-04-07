@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-dark text-brand-primary;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #7B2EFF, #9D5CFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 15px rgba(123, 46, 255, 0.3);
+  }
+
+  .electric-shadow {
+    box-shadow: 0 8px 32px rgba(123, 46, 255, 0.25);
+  }
+}
+
+/* Glitch effect base */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -1px 0 #ff00c1;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -1px 0 #00fff9;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(31px, 9999px, 94px, 0); }
+  20% { clip: rect(62px, 9999px, 14px, 0); }
+  40% { clip: rect(2px, 9999px, 75px, 0); }
+  60% { clip: rect(89px, 9999px, 56px, 0); }
+  80% { clip: rect(15px, 9999px, 93px, 0); }
+  100% { clip: rect(47px, 9999px, 28px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(65px, 9999px, 19px, 0); }
+  20% { clip: rect(7px, 9999px, 86px, 0); }
+  40% { clip: rect(54px, 9999px, 33px, 0); }
+  60% { clip: rect(22px, 9999px, 68px, 0); }
+  80% { clip: rect(98px, 9999px, 41px, 0); }
+  100% { clip: rect(13px, 9999px, 79px, 0); }
+}
